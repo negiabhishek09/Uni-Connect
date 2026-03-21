@@ -2,10 +2,10 @@ const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-// ================= SIGNUP =================
+
 exports.signup = async (req, res) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password, role, } = req.body;
 
     // Basic validation
     if (!name || !email || !password) {
@@ -20,6 +20,7 @@ exports.signup = async (req, res) => {
 
     // Hash password
     const hashedPassword = await bcrypt.hash(password, 10);
+    
 
     // Create user
     const user = await User.create({
@@ -27,6 +28,7 @@ exports.signup = async (req, res) => {
       email,
       password: hashedPassword,
       role
+      
     });
 
     // Generate JWT
@@ -45,6 +47,8 @@ exports.signup = async (req, res) => {
         name: user.name,
         email: user.email,
         role: user.role
+        
+
       }
     });
 
@@ -75,14 +79,14 @@ exports.login = async (req, res) => {
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
-    // Generate token
+   
     const token = jwt.sign(
       { id: user._id, role: user.role },
       process.env.JWT_SECRET,
       { expiresIn: "7d" }
     );
 
-    // Response
+   
     res.status(200).json({
       message: "Login successful",
       token,
@@ -91,6 +95,7 @@ exports.login = async (req, res) => {
         name: user.name,
         email: user.email,
         role: user.role
+        
       }
     });
 
